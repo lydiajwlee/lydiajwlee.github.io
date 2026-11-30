@@ -34,6 +34,7 @@
     @media (hover: none) { #lydia-preview .photo-overlay { opacity: 1; } }
     @media (prefers-reduced-motion: reduce) { #lydia-preview .photo-overlay { transition: none; } }
     #lydia-preview .grad-cover h3 { color: #212327; }
+    #lydia-preview .film-player { display: block; width: 100%; aspect-ratio: 16 / 9; background: #171717; margin-bottom: 9px; }
   </style>
 </head>
 <body>
@@ -98,7 +99,7 @@
     <div class="creative-grid film-stills">
       <article><div class="placeholder">Film still</div><h3>Points</h3><p>A video installation screened at FLICKS! 2026 as a single-channel film.</p></article>
       <article><div class="placeholder">Film still</div><h3>Surface Tension</h3><p>An immersive video installation projected across four circular canvases.</p></article>
-      <article><div class="placeholder">Film still</div><h3>Through the Lens</h3><p>A four-minute short film screened at FLICKS! 2024.</p></article>
+      <article><video class="film-player" controls playsinline preload="metadata" aria-label="Through the Lens short film"><source src="./through-the-lens.mp4" type="video/mp4"><a href="./through-the-lens.mp4">Watch Through the Lens</a></video><h3>Through the Lens</h3><p>A four-minute short film screened at FLICKS! 2024.</p></article>
     </div>
   </section>
   <section class="work creative" id="lydia-photography" aria-labelledby="lydia-photography-title">
