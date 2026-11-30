@@ -19,6 +19,11 @@
     #lydia-preview ol { margin: 8px 0 0; padding-left: 22px; }
     #lydia-preview li + li { margin-top: 8px; }
     #lydia-preview .back { color: #595959; text-decoration: underline; }
+    #lydia-preview .pipeline { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr)); gap: 8px; padding: 0; list-style: none; counter-reset: pipeline; }
+    #lydia-preview .pipeline li { counter-increment: pipeline; margin: 0; padding: 10px 12px; border: 1px solid #dde2eb; border-radius: 4px; background: #f5f7fa; font-size: 13px; }
+    #lydia-preview .pipeline li::before { content: counter(pipeline, decimal-leading-zero); display: block; color: #254fac; font-weight: 700; }
+    #lydia-preview .pipeline strong { display: block; font-size: 14px; }
+    #lydia-preview .pipeline-note { margin-top: 9px; color: #4d565b; font-size: 13px; }
   </style>
 </head>
 <body>
@@ -42,6 +47,19 @@
     <section>
       <h2>Why calibration matters</h2>
       <p>Each headset begins tracking in its own local coordinate frame. For users in the same physical room to see virtual objects in the same place, those local frames need to agree. At Reality Roost, a co-located multiplayer VR facility, I built a prototype to automate the manual per-headset setup.</p>
+    </section>
+    <section aria-labelledby="calibration-flow">
+      <h2 id="calibration-flow">Calibration Pipeline</h2>
+      <ol class="pipeline">
+        <li><strong>Start</strong>Quest starts in passthrough.</li>
+        <li><strong>Detect</strong>Find wall markers 100 and 101 and headset marker 0.</li>
+        <li><strong>Solve</strong>Estimate camera pose with joint solvePnP using eight anchor corners.</li>
+        <li><strong>Stream</strong>Send valid room-space poses to Unity over OSC.</li>
+        <li><strong>Apply</strong>Place the XR Rig once using the calibrated pose.</li>
+        <li><strong>Transition</strong>Switch from passthrough to the VR scene.</li>
+        <li><strong>Track</strong>Continue with the Quest’s inside-out tracking.</li>
+      </ol>
+      <p class="pipeline-note">The November 13 demo shows steps 1–4 in continuous test mode. Steps 5–7 describe the intended one-shot Unity handoff.</p>
     </section>
     <section>
       <h2>1. Estimate the camera pose from both anchors</h2>
