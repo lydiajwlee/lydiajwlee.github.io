@@ -11,6 +11,11 @@
     #lydia-preview .contacts a:hover { color: #15357f; }
     #lydia-preview .contacts svg { flex: none; }
     #lydia-preview .research-thumbnail { display: block; width: 100%; aspect-ratio: 16 / 10; height: auto; object-fit: cover; }
+    @media (min-width: 541px) {
+      #lydia-preview .research-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr); }
+      #lydia-preview .research-row .project-media { align-content: stretch; grid-template-rows: auto minmax(0, 1fr); }
+      #lydia-preview .research-row .research-thumbnail { height: 100%; min-height: 0; }
+    }
     @media (max-width: 540px) { #lydia-preview .research-thumbnail { max-width: 200px; } }
   </style>
 </head>
@@ -38,10 +43,10 @@
   </section>
   <section class="work" aria-labelledby="lydia-work-title">
     <h2 id="lydia-work-title">Selected work</h2>
-    <article>
+    <article class="research-row">
       <div class="project-media">
         <span class="category">XR Systems</span>
-        <div class="placeholder">Prototype image</div>
+        <img class="research-thumbnail" src="./xr-calibration.jpg" width="4096" height="2304" alt="Reality Roost headset tracking with ArUco markers alongside the corresponding pose in Unity">
       </div>
       <div>
         <h3>Automatic Calibration in XR</h3>
@@ -49,14 +54,14 @@
         <p>I used an external camera and ArUco markers to estimate the headset pose relative to two fixed wall anchors, then streamed room-space poses to Unity over OSC. The prototype synchronizes those measurements with the Quest’s native tracking and registers alignment when the pose fit drops below 2.5 cm RMS. I’m investigating residual errors near the room boundaries.</p>
       </div>
     </article>
-    <article>
+    <article class="research-row">
       <div class="project-media">
         <span class="category">VR Perception</span>
         <img class="research-thumbnail" src="./visual-fatigue.png" width="1672" height="960" alt="Four VR driving video conditions and the study’s four fatigue-rating blocks">
       </div>
       <div>
         <h3>Visual Fatigue Prediction Model in VR</h3>
-        <p>I designed a 52-participant headset study that varied video motion and brightness, recorded eye movements, and collected continuous fatigue ratings. I prepared and analyzed those data for my first-author paper in <em>Displays</em>.</p>
+        <p>Visual fatigue can build during VR use, and post-session questionnaires miss when discomfort first develops. Predicting it as it happens could give XR systems time to adapt. I designed a 52-participant headset study that varied video motion and brightness, recorded eye movements, and collected continuous fatigue ratings. I prepared and analyzed those data for my first-author paper in <em>Displays</em>.</p>
         <p>Our temporal attention model predicted visual fatigue 10 seconds ahead from a 30-second window of eye-tracking data, reaching 91% two-point ordinal accuracy in leave-one-participant-out validation. Blink count was the most informative signal, and performance varied across participants.</p>
       </div>
     </article>
