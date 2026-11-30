@@ -1,0 +1,40 @@
+@import url('https://fonts.googleapis.com/css2?family=Crimson+Text:wght@700&display=swap');
+#lydia-preview { color-scheme:light; background:#fff; color:#212327; --gutter:clamp(10px,1.7vw,18px); padding:14px var(--gutter) 28px; font:15px/1.55 Arial,sans-serif; text-align:left; }
+#lydia-preview * { box-sizing:border-box; }
+#lydia-preview h1,#lydia-preview h2,#lydia-preview h3,#lydia-preview p,#lydia-preview figure { margin:0; }
+#lydia-preview a { color:#254fac; text-underline-offset:3px; }
+#lydia-preview .site-nav { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px 16px; margin-inline:calc(-1 * var(--gutter)); padding-bottom:15px; border-bottom:1px solid #e0e5e7; }
+#lydia-preview .section-links { display:flex; flex-wrap:wrap; gap:6px 16px; }
+#lydia-preview .site-nav > a { font:700 18px "Crimson Text",Georgia,serif; }
+#lydia-preview .site-nav a { color:inherit; text-decoration:none; }
+#lydia-preview .intro { display:grid; grid-template-columns:minmax(135px,225px) minmax(0,1fr); align-items:start; gap:clamp(20px,4vw,40px); padding:36px 0 40px; }
+#lydia-preview h1 { font:700 clamp(34px,5vw,46px)/1.12 "Crimson Text",Georgia,serif; letter-spacing:-.025em; }
+#lydia-preview .bio { margin-top:11px; }
+#lydia-preview .contacts { display:flex; flex-wrap:wrap; gap:8px 17px; margin:16px 0 0; padding:0; list-style:none; }
+#lydia-preview .contacts li,#lydia-preview .contacts a { display:inline-flex; align-items:center; gap:6px; font-size:13px; }
+#lydia-preview .contacts .pending { color:#707577; }
+#lydia-preview .contacts svg { width:15px; height:15px; }
+#lydia-preview .portrait img { display:block; width:100%; aspect-ratio:1; height:auto; object-fit:cover; object-position:40% center; border-radius:16px; }
+#lydia-preview .work { border-top:1px solid #dde2eb; padding-top:21px; }
+#lydia-preview .creative { margin-top:26px; }
+#lydia-preview .creative-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr)); gap:0 22px; }
+#lydia-preview .creative-grid article { display:block; padding:12px 0 15px; }
+#lydia-preview h2 { font:700 25px/1.2 "Crimson Text",Georgia,serif; margin-bottom:7px; }
+#lydia-preview article { display:grid; grid-template-columns:minmax(95px,20%) minmax(0,1fr); gap:9px 17px; padding:15px 0; border-bottom:1px solid #e0e5e7; }
+#lydia-preview .project-media { display:grid; align-content:start; gap:7px; }
+#lydia-preview .placeholder { display:grid; place-items:center; aspect-ratio:16/10; background:#f3f5f7; border:1px solid #dde2eb; color:#535d69; font-size:12px; text-align:left; }
+#lydia-preview .film-stills .placeholder { aspect-ratio:16/9; margin-bottom:9px; }
+#lydia-preview .gallery .placeholder { aspect-ratio:4/3; margin-bottom:9px; }
+#lydia-preview article p + p { margin-top:7px; }
+#lydia-preview .category { color:#555e6d; font-size:13px; padding-top:2px; }
+#lydia-preview h3 { font:700 17px/1.3 Arial,sans-serif; margin-bottom:4px; }
+#lydia-preview article p { color:#4d565b; font-size:14px; }
+@media(max-width:540px) {
+  #lydia-preview .intro { grid-template-columns:1fr; gap:18px; padding:24px 0; }
+  #lydia-preview .portrait { max-width:136px; }
+  #lydia-preview article { grid-template-columns:1fr; gap:7px; }
+  #lydia-preview .project-media .placeholder { max-width:200px; width:100%; }
+}
+
+body { margin:0; }
+#lydia-preview { max-width:1100px; margin:auto; }

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Lydia Lee’s XR research, film, and photography portfolio.">
+  <title>Lydia Lee</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main id="lydia-preview" lang="en">
+  <nav class="site-nav" aria-label="Portfolio"><a href="#lydia-preview">Lydia Lee</a><div class="section-links"><a href="#lydia-work-title">Selected Work</a><a href="#lydia-film">Film</a><a href="#lydia-photography">Photography</a></div></nav>
+  <section class="intro" aria-labelledby="lydia-name">
+    <figure class="portrait">
+      <img src="./headshot.png" width="562" height="546" alt="Portrait of Lydia Lee">
+    </figure>
+    <div>
+      <h1 id="lydia-name">Lydia Lee</h1>
+      <p class="bio">I study <strong>spatial computing and user-state sensing</strong> in extended reality. My work at Rice University and Kyung Hee University spans automatic calibration for shared XR spaces and eye-tracking research on visual fatigue.</p>
+      <p class="bio">Film and photography shape the questions I ask about how people perceive and inhabit spaces.</p>
+      <ul class="contacts" aria-label="Contact and profiles">
+        <li><a href="mailto:ll110@rice.edu"><span aria-hidden="true">✉</span>Email</a></li>
+        <li><a href="https://drive.google.com/file/d/1Qgs4esaGa8iMu5TtSQlGRj52OkY8QL49/view?usp=sharing" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">▤</span>CV</a></li>
+        <li><a href="https://www.linkedin.com/in/lydia-lee-2a74aa285/" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">in</span>LinkedIn</a></li>
+        <li><a href="https://scholar.google.com/citations?user=m_iVNS8AAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">◇</span>Google Scholar</a></li>
+        <li><a href="https://github.com/lydiajwlee" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">⌘</span>GitHub</a></li>
+      </ul>
+
+    </div>
+
+  </section>
+  <section class="work" aria-labelledby="lydia-work-title">
+    <h2 id="lydia-work-title">Selected work</h2>
+    <article>
+      <div class="project-media">
+        <span class="category">XR Systems</span>
+        <div class="placeholder">Prototype image</div>
+      </div>
+      <div>
+        <h3>Automatic Calibration in XR</h3>
+        <p>At Rice’s Experiential Pixels Lab, I designed and implemented a calibration pipeline for Reality Roost, a co-located multiplayer VR facility. It aligns each headset to a shared room coordinate frame as users enter, replacing manual per-headset setup.</p>
+        <p>I used an external camera and ArUco markers to estimate the headset pose relative to two fixed wall anchors, then streamed room-space poses to Unity over OSC. The prototype synchronizes those measurements with the Quest’s native tracking and registers alignment when the pose fit drops below 2.5 cm RMS. I’m investigating residual errors near the room boundaries.</p>
+      </div>
+    </article>
+    <article>
+      <div class="project-media">
+        <span class="category">VR Perception</span>
+        <div class="placeholder">Study image</div>
+      </div>
+      <div>
+        <h3>Visual Fatigue Prediction Model in VR</h3>
+        <p>I designed a 52-participant headset study that varied video motion and brightness, recorded eye movements, and collected continuous fatigue ratings. I prepared and analyzed those data for my first-author paper in <em>Displays</em>.</p>
+        <p>Our temporal attention model predicted visual fatigue 10 seconds ahead from a 30-second window of eye-tracking data, reaching 91% two-point ordinal accuracy in leave-one-participant-out validation. Blink count was the most informative signal, and performance varied across participants.</p>
+      </div>
+    </article>
+  </section>
+  <section class="work creative" aria-labelledby="lydia-ongoing">
+    <h2 id="lydia-ongoing">Research in Progress</h2>
+    <article>
+      <span class="category">Systematic Review</span>
+      <div>
+        <h3>Can Eye Tracking Distinguish User States in VR?</h3>
+        <p>I’m leading a systematic review of whether eye-tracking measures can distinguish visual fatigue, cognitive load, and cybersickness in VR. The review grew out of a question from my fatigue prediction study: when someone blinks more often in VR, what does that change actually tell us?</p>
+      </div>
+    </article>
+  </section>
+  <section class="work creative" id="lydia-film" aria-labelledby="lydia-film-title">
+    <h2 id="lydia-film-title">Film</h2>
+    <div class="creative-grid film-stills">
+      <article><div class="placeholder">Film still</div><h3>Points</h3><p>A video installation screened at FLICKS! 2026 as a single-channel film.</p></article>
+      <article><div class="placeholder">Film still</div><h3>Surface Tension</h3><p>An immersive video installation projected across four circular canvases.</p></article>
+      <article><div class="placeholder">Film still</div><h3>Through the Lens</h3><p>A four-minute short film screened at FLICKS! 2024.</p></article>
+    </div>
+  </section>
+  <section class="work creative" id="lydia-photography" aria-labelledby="lydia-photography-title">
+    <h2 id="lydia-photography-title">Photography</h2>
+    <div class="creative-grid gallery">
+      <article><div class="placeholder">Headshot image</div><h3>Headshots</h3></article>
+      <article><div class="placeholder">Graduation image</div><h3>Grad Photos</h3></article>
+      <article><div class="placeholder">Sports or event image</div><h3>Other</h3><p>Sports and events</p></article>
+    </div>
+  </section>
+</main>
+</body>
+</html>
