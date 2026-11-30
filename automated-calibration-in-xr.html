@@ -12,7 +12,8 @@
     #lydia-preview .case-study { max-width: 76ch; margin: 32px auto 0; }
     #lydia-preview .metadata { margin: 0 0 8px; color: #555e6d; }
     #lydia-preview .lede { margin: 14px 0 22px; font-size: 17px; }
-    #lydia-preview .case-study img { display: block; width: 100%; height: auto; border-radius: 4px; }
+    #lydia-preview .case-study video { display: block; width: 100%; height: auto; border-radius: 4px; }
+    #lydia-preview .equation { overflow-x: auto; padding: 10px 0; }
     #lydia-preview figcaption { margin: 8px 0 24px; color: #4d565b; font-size: 13px; }
     #lydia-preview .case-study section { margin: 22px 0; }
     #lydia-preview ol { margin: 8px 0 0; padding-left: 22px; }
@@ -29,26 +30,58 @@
   <div class="case-study">
     <p class="metadata">XR Systems · Experiential Pixels Lab, Rice University</p>
     <h1>Automated Calibration in XR</h1>
+    <p><a class="back" href="https://github.com/lydiajwlee/rr-hmd-autocalibration" target="_blank" rel="noopener noreferrer">View source on GitHub</a></p>
     <p class="lede">I designed and implemented a calibration pipeline that places each headset in Reality Roost’s shared coordinate frame as users enter the room.</p>
     <figure>
-      <img src="./xr-calibration.jpg" width="4096" height="2304" alt="Reality Roost entrance camera tracking ArUco markers on the wall and headset, with the corresponding tracked pose in Unity">
-      <figcaption>Left: the entrance camera detects the wall and headset markers. Right: Unity displays the corresponding tracked pose.</figcaption>
+      <video controls playsinline preload="metadata" poster="./xr-calibration.jpg" aria-label="Reality Roost headset auto-calibration demo">
+        <source src="./reality-roost-demo.mp4" type="video/mp4">
+        <a href="./reality-roost-demo.mp4">Download the calibration demo</a>
+      </video>
+      <figcaption>Last updated demo: <time datetime="2026-11-13">11-13-2026</time></figcaption>
     </figure>
     <section>
       <h2>Why calibration matters</h2>
       <p>Each headset begins tracking in its own local coordinate frame. For users in the same physical room to see virtual objects in the same place, those local frames need to agree. At Reality Roost, a co-located multiplayer VR facility, I built a prototype to automate the manual per-headset setup.</p>
     </section>
     <section>
-      <h2>How the pipeline works</h2>
-      <ol>
-        <li><strong>Establish the room frame.</strong> An external camera observes two fixed ArUco wall markers. I use their eight corner correspondences in a joint solvePnP estimate and refine the camera pose and marker-size parameters to address geometric inconsistencies.</li>
-        <li><strong>Track the headset in room coordinates.</strong> The camera detects a marker on the headset during the same pass. I compose the marker-to-camera and camera-to-room transforms, then stream the resulting poses from Python to Unity over OSC.</li>
-        <li><strong>Align with native tracking.</strong> I synchronize the external and headset pose streams, then use multiple poses to fit room translation, yaw, and the marker-to-headset offset. Unity registers the alignment when the cross-system pose fit drops below 2.5 cm RMS and hands tracking off to the Quest’s native inside-out system.</li>
-      </ol>
+      <h2>1. Estimate the camera pose from both anchors</h2>
+      <p>I use the center of the railing-enclosed space as the Unity world origin, with +Y up and +Z toward the window. The two fixed 179 mm ArUco markers provide eight known world-space corners. For corner <i>i</i>, let <i>X</i><sub>i</sub> be its 3D world coordinate and <i>u</i><sub>i</sub> its detected image coordinate. A joint perspective-n-point solve fits one world-to-camera pose using all eight correspondences.</p>
+      <div class="equation">
+        <math display="block" aria-label="Minimize over rotation and translation the sum of squared reprojection errors for eight corners">
+          <munder><mi mathvariant="normal">min</mi><mrow><mi>R</mi><mo>,</mo><mi>t</mi></mrow></munder>
+          <munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mn>8</mn></munderover>
+          <msup><mrow><mo>‖</mo><msub><mi>u</mi><mi>i</mi></msub><mo>−</mo><msub><mi>π</mi><mrow><mi>K</mi><mo>,</mo><mi>d</mi></mrow></msub><mo>(</mo><mi>R</mi><msub><mi>X</mi><mi>i</mi></msub><mo>+</mo><mi>t</mi><mo>)</mo><mo>‖</mo></mrow><mn>2</mn></msup>
+        </math>
+      </div>
+      <p>Here <i>π</i><sub>K,d</sub> projects a camera-space point into pixels using the camera intrinsics <i>K</i> and distortion parameters <i>d</i>. Reprojection error measures how closely those projected corners match the detected corners in the frame. The current implementation also refines the camera pose and a shared printed anchor width while keeping the surveyed anchor centers fixed. This reduced depth-dependent height drift.</p>
     </section>
     <section>
-      <h2>Prototype and next question</h2>
-      <p>The prototype aligns the headset as users enter and lets Unity transition them from passthrough into the shared scene. I’m investigating residual discrepancies near the room boundaries and asking when a geometric error becomes perceptible or disruptive to users.</p>
+      <h2>2. Compose the headset pose in the room frame</h2>
+      <p>The headset marker (ID 0, a 32 mm black square in the current repository configuration) gives the headset-marker pose in the camera frame. Let <i>T</i><sub>A←B</sub> map coordinates from frame B into frame A. Inverting the anchor solution maps camera coordinates back into the room.</p>
+      <div class="equation">
+        <math display="block" aria-label="World from HMD equals the inverse of camera from world multiplied by camera from HMD">
+          <msub><mi>T</mi><mtext>world←HMD</mtext></msub><mo>=</mo>
+          <msubsup><mi>T</mi><mtext>camera←world</mtext><mrow><mo>−</mo><mn>1</mn></mrow></msubsup>
+          <mo>·</mo><msub><mi>T</mi><mtext>camera←HMD</mtext></msub>
+        </math>
+      </div>
+      <p>The rightmost transform acts first. After converting the pose to Unity’s coordinate conventions, I stream valid poses from Python to Unity over OSC.</p>
+    </section>
+    <section>
+      <h2>3. Fit the room to Unity’s tracking frame</h2>
+      <p>In the current Unity implementation, I pair each camera-derived marker position <i>p</i><sub>i</sub> in room coordinates with the timestamp-matched XR eye position <i>e</i><sub>i</sub> and orientation <i>Q</i><sub>i</sub>. The fit estimates a room translation <i>t</i>, a rotation <i>R</i><sub>y</sub>(<i>θ</i>) about the vertical axis, and a fixed eye-to-marker offset <i>m</i> expressed in the eye’s local frame.</p>
+      <div class="equation">
+        <math display="block" aria-label="Minimize over translation, yaw and marker offset the sum of squared differences between the two marker positions">
+          <munder><mi mathvariant="normal">min</mi><mrow><mi>t</mi><mo>,</mo><mi>θ</mi><mo>,</mo><mi>m</mi></mrow></munder>
+          <munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover>
+          <msup><mrow><mo>‖</mo><mi>t</mi><mo>+</mo><msub><mi>R</mi><mi>y</mi></msub><mo>(</mo><mi>θ</mi><mo>)</mo><msub><mi>p</mi><mi>i</mi></msub><mo>−</mo><mo>(</mo><msub><mi>e</mi><mi>i</mi></msub><mo>+</mo><msub><mi>Q</mi><mi>i</mi></msub><mi>m</mi><mo>)</mo><mo>‖</mo></mrow><mn>2</mn></msup>
+        </math>
+      </div>
+      <p>Unity places the virtual rails once the pose-fit RMS is at most 2.5 cm. That threshold measures agreement between the camera and headset pose streams. I check physical alignment separately by comparing controllers placed at the real railing corners against their positions in VR.</p>
+    </section>
+    <section>
+      <h2>What the November 13 demo shows</h2>
+      <p>The recording shows the continuous test mode: the camera detects the anchors and headset marker, and Unity displays the tracked pose as valid samples arrive. The current Unity test also locks the virtual rails after the fit passes. A small discrepancy remains at the physical corners, and its cause and magnitude are still unconfirmed.</p>
     </section>
     <a class="back" href="./#lydia-work-title">Back to Selected Work</a>
   </div>
