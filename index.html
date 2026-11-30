@@ -10,13 +10,17 @@
     #lydia-preview a { text-decoration: none; }
     #lydia-preview .contacts a:hover { color: #15357f; }
     #lydia-preview .contacts svg { flex: none; }
-    #lydia-preview .research-thumbnail { display: block; width: 100%; aspect-ratio: 16 / 10; height: auto; object-fit: cover; }
-    @media (min-width: 541px) {
-      #lydia-preview .research-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr); }
-      #lydia-preview .research-row .project-media { align-content: stretch; grid-template-rows: auto minmax(0, 1fr); }
-      #lydia-preview .research-row .research-thumbnail { height: 100%; min-height: 0; }
+    #lydia-preview .research-thumbnail {
+      display: block;
+      width: 100%;
+      max-width: 220px;
+      aspect-ratio: 16 / 10;
+      height: auto;
+      object-fit: cover;
     }
-    @media (max-width: 540px) { #lydia-preview .research-thumbnail { max-width: 200px; } }
+    @media (min-width: 541px) {
+      #lydia-preview .research-row { grid-template-columns: clamp(140px, 22vw, 220px) minmax(0, 1fr); }
+    }
   </style>
 </head>
 <body>
@@ -46,7 +50,7 @@
     <article class="research-row">
       <div class="project-media">
         <span class="category">XR Systems</span>
-        <img class="research-thumbnail" src="./xr-calibration.jpg" width="4096" height="2304" alt="Reality Roost headset tracking with ArUco markers alongside the corresponding pose in Unity">
+        <img class="research-thumbnail" src="./xr-calibration.jpg" alt="Reality Roost headset tracking with ArUco markers alongside the corresponding pose in Unity">
       </div>
       <div>
         <h3>Automatic Calibration in XR</h3>
@@ -57,7 +61,7 @@
     <article class="research-row">
       <div class="project-media">
         <span class="category">VR Perception</span>
-        <img class="research-thumbnail" src="./visual-fatigue.png" width="1672" height="960" alt="Four VR driving video conditions and the study’s four fatigue-rating blocks">
+        <img class="research-thumbnail" src="./visual-fatigue.png" alt="Four VR driving video conditions and the study’s four fatigue-rating blocks">
       </div>
       <div>
         <h3>Visual Fatigue Prediction Model in VR</h3>
