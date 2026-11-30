@@ -25,7 +25,15 @@
     #lydia-preview .project-heading h3 { margin-bottom: 0; }
     #lydia-preview .project-heading a { color: #595959; font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
     #lydia-preview .journal { color: #595959; font-size: 13px; font-weight: 400; }
-    #lydia-preview .grad-cover img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; margin-bottom: 9px; }
+    #lydia-preview .grad-cover { display: block; }
+    #lydia-preview .photo-cover { position: relative; display: block; margin-bottom: 9px; overflow: hidden; }
+    #lydia-preview .grad-cover img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+    #lydia-preview .photo-overlay { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; gap: 1em; padding: 12px; background: linear-gradient(transparent, rgb(18 22 29 / 72%)), rgb(255 255 255 / 48%); color: #fff; opacity: 0; text-align: center; text-shadow: 0 1px 5px #141820, 0 1px 12px #141820; font-size: 14px; line-height: 1.35; transition: opacity .18s ease; }
+    #lydia-preview .photo-overlay > span:first-child { background: rgb(20 24 32 / 58%); padding: 3px 6px; border-radius: 3px; }
+    #lydia-preview .grad-cover:is(:hover,:focus-visible) .photo-overlay { opacity: 1; }
+    #lydia-preview .photo-overlay .view-more { text-decoration: underline; text-underline-offset: 3px; }
+    @media (hover: none) { #lydia-preview .photo-overlay { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { #lydia-preview .photo-overlay { transition: none; } }
     #lydia-preview .grad-cover h3 { color: #212327; }
   </style>
 </head>
@@ -97,9 +105,9 @@
   <section class="work creative" id="lydia-photography" aria-labelledby="lydia-photography-title">
     <h2 id="lydia-photography-title">Photography</h2>
     <div class="creative-grid gallery">
-      <article><a class="grad-cover" href="./headshots.html"><img src="./headshot-gallery-01.jpg" style="object-position: 50% 34%" alt="" loading="lazy"><h3>Headshots</h3></a></article>
-      <article><a class="grad-cover" href="./grad-photos.html"><img src="./graduation-05.jpg" alt="" width="1300" height="867" loading="lazy"><h3>Grad Photos</h3></a></article>
-      <article><a class="grad-cover" href="./others.html"><img src="./sports-gallery-05.jpg" style="object-position: 50% 34%" alt="" loading="lazy"><h3>Others</h3></a></article>
+      <article><a class="grad-cover" href="./headshots.html" aria-labelledby="photo-title-headshots" aria-describedby="photo-desc-headshots"><span class="photo-cover"><img src="./headshot-gallery-01.jpg" style="object-position: 50% 34%" alt="" loading="lazy"><span class="photo-overlay"><span id="photo-desc-headshots">Professional portraits for LinkedIn, job applications, and the opportunities ahead.</span><span class="view-more" aria-hidden="true">View more</span></span></span><h3 id="photo-title-headshots">Headshots</h3></a></article>
+      <article><a class="grad-cover" href="./grad-photos.html" aria-labelledby="photo-title-grad-photos" aria-describedby="photo-desc-grad-photos"><span class="photo-cover"><img src="./graduation-05.jpg" alt="" width="1300" height="867" loading="lazy"><span class="photo-overlay"><span id="photo-desc-grad-photos">I’m grateful to help people celebrate the close of one chapter and the start of another.</span><span class="view-more" aria-hidden="true">View more</span></span></span><h3 id="photo-title-grad-photos">Grad Photos</h3></a></article>
+      <article><a class="grad-cover" href="./others.html" aria-labelledby="photo-title-others" aria-describedby="photo-desc-others"><span class="photo-cover"><img src="./sports-gallery-05.jpg" style="object-position: 50% 34%" alt="" loading="lazy"><span class="photo-overlay"><span id="photo-desc-others">Sports, events, and portraits of the people, animals, and places I love.</span><span class="view-more" aria-hidden="true">View more</span></span></span><h3 id="photo-title-others">Others</h3></a></article>
     </div>
   </section>
 </main>
