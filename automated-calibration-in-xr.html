@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How Lydia Lee built automatic headset calibration for Reality Roost, a shared VR facility at Rice University.">
+  <title>Automated Calibration in XR | Lydia Lee</title>
+  <link rel="stylesheet" href="./style.css">
+  <style>
+    body { margin: 0; }
+    #lydia-preview { max-width: 1100px; margin: auto; }
+    #lydia-preview .case-study { max-width: 76ch; margin: 32px auto 0; }
+    #lydia-preview .metadata { margin: 0 0 8px; color: #555e6d; }
+    #lydia-preview .lede { margin: 14px 0 22px; font-size: 17px; }
+    #lydia-preview .case-study img { display: block; width: 100%; height: auto; border-radius: 4px; }
+    #lydia-preview figcaption { margin: 8px 0 24px; color: #4d565b; font-size: 13px; }
+    #lydia-preview .case-study section { margin: 22px 0; }
+    #lydia-preview ol { margin: 8px 0 0; padding-left: 22px; }
+    #lydia-preview li + li { margin-top: 8px; }
+    #lydia-preview .back { color: #595959; text-decoration: underline; }
+  </style>
+</head>
+<body>
+<main id="lydia-preview">
+  <nav class="site-nav" aria-label="Portfolio">
+    <a href="./">Lydia Lee</a>
+    <div class="section-links"><a href="./#lydia-work-title">Selected Work</a><a href="./#lydia-film">Film</a><a href="./#lydia-photography">Photography</a></div>
+  </nav>
+  <div class="case-study">
+    <p class="metadata">XR Systems · Experiential Pixels Lab, Rice University</p>
+    <h1>Automated Calibration in XR</h1>
+    <p class="lede">I designed and implemented a calibration pipeline that places each headset in Reality Roost’s shared coordinate frame as users enter the room.</p>
+    <figure>
+      <img src="./xr-calibration.jpg" width="4096" height="2304" alt="Reality Roost entrance camera tracking ArUco markers on the wall and headset, with the corresponding tracked pose in Unity">
+      <figcaption>Left: the entrance camera detects the wall and headset markers. Right: Unity displays the corresponding tracked pose.</figcaption>
+    </figure>
+    <section>
+      <h2>Why calibration matters</h2>
+      <p>Each headset begins tracking in its own local coordinate frame. For users in the same physical room to see virtual objects in the same place, those local frames need to agree. At Reality Roost, a co-located multiplayer VR facility, I built a prototype to automate the manual per-headset setup.</p>
+    </section>
+    <section>
+      <h2>How the pipeline works</h2>
+      <ol>
+        <li><strong>Establish the room frame.</strong> An external camera observes two fixed ArUco wall markers. I use their eight corner correspondences in a joint solvePnP estimate and refine the camera pose and marker-size parameters to address geometric inconsistencies.</li>
+        <li><strong>Track the headset in room coordinates.</strong> The camera detects a marker on the headset during the same pass. I compose the marker-to-camera and camera-to-room transforms, then stream the resulting poses from Python to Unity over OSC.</li>
+        <li><strong>Align with native tracking.</strong> I synchronize the external and headset pose streams, then use multiple poses to fit room translation, yaw, and the marker-to-headset offset. Unity registers the alignment when the cross-system pose fit drops below 2.5 cm RMS and hands tracking off to the Quest’s native inside-out system.</li>
+      </ol>
+    </section>
+    <section>
+      <h2>Prototype and next question</h2>
+      <p>The prototype aligns the headset as users enter and lets Unity transition them from passthrough into the shared scene. I’m investigating residual discrepancies near the room boundaries and asking when a geometric error becomes perceptible or disruptive to users.</p>
+    </section>
+    <a class="back" href="./#lydia-work-title">Back to Selected Work</a>
+  </div>
+</main>
+</body>
+</html>
