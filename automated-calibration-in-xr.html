@@ -59,7 +59,7 @@
         <li><strong>Transition</strong>Switch from passthrough to the VR scene.</li>
         <li><strong>Track</strong>Continue with the Quest’s inside-out tracking.</li>
       </ol>
-      <p class="pipeline-note">The November 13 demo shows steps 1–4 in continuous test mode. Steps 5–7 describe the intended one-shot Unity handoff.</p>
+      <p class="pipeline-note">All seven steps now work end to end, including the one-shot placement, the transition out of passthrough, and the handoff to Quest tracking. The November 13 recording shows the continuous tracking test.</p>
     </section>
     <section>
       <h2>1. Estimate the camera pose from both anchors</h2>
@@ -99,7 +99,7 @@
     </section>
     <section>
       <h2>What the November 13 demo shows</h2>
-      <p>The recording shows the continuous test mode: the camera detects the anchors and headset marker, and Unity displays the tracked pose as valid samples arrive. The current Unity test also locks the virtual rails after the fit passes. A small discrepancy remains at the physical corners, and its cause and magnitude are still unconfirmed.</p>
+      <p>The recording shows the camera detecting the anchors and headset marker while Unity updates the tracked pose. I’m now investigating and reducing the residual alignment error near the edges of the physical space.</p>
     </section>
     <a class="back" href="./#lydia-work-title">Back to Selected Work</a>
   </div>
