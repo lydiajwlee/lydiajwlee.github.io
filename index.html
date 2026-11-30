@@ -10,6 +10,8 @@
     #lydia-preview a { text-decoration: none; }
     #lydia-preview .contacts a:hover { color: #15357f; }
     #lydia-preview .contacts svg { flex: none; }
+    #lydia-preview .research-thumbnail { display: block; width: 100%; aspect-ratio: 16 / 10; height: auto; object-fit: cover; }
+    @media (max-width: 540px) { #lydia-preview .research-thumbnail { max-width: 200px; } }
   </style>
 </head>
 <body>
@@ -50,7 +52,7 @@
     <article>
       <div class="project-media">
         <span class="category">VR Perception</span>
-        <div class="placeholder">Study image</div>
+        <img class="research-thumbnail" src="./visual-fatigue.png" width="1672" height="960" alt="Four VR driving video conditions and the study’s four fatigue-rating blocks">
       </div>
       <div>
         <h3>Visual Fatigue Prediction Model in VR</h3>
