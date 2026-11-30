@@ -17,6 +17,15 @@
     @media (max-width: 360px) { #lydia-preview .photo-grid { columns: 1; } }
     #lydia-preview #sports { margin-bottom: 26px; }
     #lydia-preview #sports h2 { margin-bottom: 12px; }
+    #lydia-preview .sports-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+    #lydia-preview .sports-header h2 { margin: 0; }
+    #lydia-preview .sports-buttons { display: flex; gap: 6px; }
+    #lydia-preview .sports-buttons[hidden] { display: none; }
+    #lydia-preview .sports-buttons button { min-width: 40px; min-height: 36px; border: 1px solid #dce1eb; border-radius: 4px; background: #fff; color: #212327; font: inherit; }
+    #lydia-preview .sports-buttons button:disabled { opacity: .4; }
+    #lydia-preview .sports-strip { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 30px) / 4); gap: 10px; overflow-x: auto; overscroll-behavior-inline: contain; scroll-snap-type: x mandatory; padding-bottom: 8px; }
+    #lydia-preview .sports-strip img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: contain; scroll-snap-align: start; }
+    @media (max-width: 600px) { #lydia-preview .sports-strip { grid-auto-columns: calc((100% - 10px) / 2); } }
   </style>
 </head>
 <body>
@@ -24,8 +33,14 @@
   <nav class="site-nav" aria-label="Portfolio"><a href="./">Lydia Lee</a><a href="./#lydia-photography">Photography</a></nav>
   <h1>Others</h1>
   <section id="sports" aria-labelledby="sports-title">
-    <h2 id="sports-title">Sports</h2>
-    <div class="photo-grid">
+    <div class="sports-header">
+      <h2 id="sports-title">Sports</h2>
+      <div class="sports-buttons" hidden>
+        <button type="button" aria-label="Previous sports photo" aria-controls="sports-photos">←</button>
+        <button type="button" aria-label="Next sports photo" aria-controls="sports-photos">→</button>
+      </div>
+    </div>
+    <div class="sports-strip" id="sports-photos" tabindex="0" role="region" aria-labelledby="sports-title">
       <img src="./sports-gallery-01.jpg" width="866" height="1300" alt="Rice players setting up a play beneath the scoreboard" loading="lazy" decoding="async">
       <img src="./sports-gallery-02.jpg" width="866" height="1300" alt="Rice player in pink shoes watching the play" loading="lazy" decoding="async">
       <img src="./sports-gallery-03.jpg" width="866" height="1300" alt="Rice player carrying the ball upcourt" loading="lazy" decoding="async">
@@ -59,5 +74,25 @@
     <img src="./other-gallery-19.jpg" width="866" height="1300" alt="Sunlit portrait in a colorful striped polo" loading="lazy" decoding="async">
   </div>
 </main>
+<script>
+  const strip = document.querySelector('.sports-strip');
+  const controls = document.querySelector('.sports-buttons');
+  const [previous, next] = controls.querySelectorAll('button');
+  const updateButtons = () => {
+    previous.disabled = strip.scrollLeft <= 1;
+    next.disabled = strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 1;
+  };
+  const slide = direction => {
+    const distance = strip.children[1].offsetLeft - strip.children[0].offsetLeft;
+    const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
+    strip.scrollBy({ left: direction * distance, behavior });
+  };
+  previous.addEventListener('click', () => slide(-1));
+  next.addEventListener('click', () => slide(1));
+  strip.addEventListener('scroll', updateButtons, { passive: true });
+  window.addEventListener('resize', updateButtons);
+  controls.hidden = false;
+  updateButtons();
+</script>
 </body>
 </html>
