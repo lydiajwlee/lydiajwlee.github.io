@@ -10,15 +10,21 @@
     body { margin: 0; }
     #lydia-preview { max-width: 1100px; margin: auto; }
     #lydia-preview h1 { margin: 26px 0 18px; }
-    #lydia-preview .photo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-    #lydia-preview .photo-grid img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: contain; background: #f5f5f5; }
-    @media (max-width: 600px) { #lydia-preview .photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; } }
+    #lydia-preview .photo-grid { columns: 3; column-gap: 10px; }
+    #lydia-preview .photo-grid img { display: block; width: 100%; height: auto; margin-bottom: 10px; break-inside: avoid; }
+    @media (max-width: 600px) { #lydia-preview .photo-grid { columns: 2; column-gap: 6px; } #lydia-preview .photo-grid img { margin-bottom: 6px; } }
+    @media (max-width: 360px) { #lydia-preview .photo-grid { columns: 1; } }
+    #lydia-preview .sports-preview { display: inline-grid; gap: 4px; margin: 0 0 18px; text-decoration: none; font-weight: 700; }
+    #lydia-preview .sports-preview img { display: block; width: 180px; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 34%; }
+    #lydia-preview #sports { margin-top: 26px; }
+    #lydia-preview #sports h2 { margin-bottom: 12px; }
   </style>
 </head>
 <body>
 <main id="lydia-preview">
   <nav class="site-nav" aria-label="Portfolio"><a href="./">Lydia Lee</a><a href="./#lydia-photography">Photography</a></nav>
   <h1>Others</h1>
+  <a class="sports-preview" href="#sports"><img src="./sports-gallery-05.jpg" alt="">Sports</a>
   <div class="photo-grid">
     <img src="./other-gallery-01.jpg" width="866" height="1300" alt="Architectural model with white blocks" decoding="async">
     <img src="./other-gallery-02.jpg" width="866" height="1300" alt="Cat sitting in a softly lit room" decoding="async">
@@ -39,6 +45,20 @@
     <img src="./other-gallery-17.jpg" width="1300" height="866" alt="Motion-blurred film equipment" loading="lazy" decoding="async">
     <img src="./other-gallery-18.jpg" width="866" height="1300" alt="Close-up of a film reel" loading="lazy" decoding="async">
   </div>
+  <section id="sports" aria-labelledby="sports-title">
+    <h2 id="sports-title">Sports</h2>
+    <div class="photo-grid">
+      <img src="./sports-gallery-01.jpg" width="866" height="1300" alt="Rice players setting up a play beneath the scoreboard" loading="lazy" decoding="async">
+      <img src="./sports-gallery-02.jpg" width="866" height="1300" alt="Rice player in pink shoes watching the play" loading="lazy" decoding="async">
+      <img src="./sports-gallery-03.jpg" width="866" height="1300" alt="Rice player carrying the ball upcourt" loading="lazy" decoding="async">
+      <img src="./sports-gallery-04.jpg" width="866" height="1300" alt="Courtside view of a Rice player driving upcourt" loading="lazy" decoding="async">
+      <img src="./sports-gallery-05.jpg" width="866" height="1300" alt="Rice player reaching for a layup beneath the basket" loading="lazy" decoding="async">
+      <img src="./sports-gallery-06.jpg" width="866" height="1300" alt="Rice player releasing a shot over a Harvard defender" loading="lazy" decoding="async">
+      <img src="./sports-gallery-07.jpg" width="866" height="1300" alt="Rice player in pink shoes moving with the ball" loading="lazy" decoding="async">
+      <img src="./sports-gallery-08.jpg" width="866" height="1300" alt="Two players airborne as the ball rises above the rim" loading="lazy" decoding="async">
+      <img src="./sports-gallery-09.jpg" width="866" height="1300" alt="Rice player holding the ball and looking upcourt" loading="lazy" decoding="async">
+    </div>
+  </section>
 </main>
 </body>
 </html>

@@ -10,9 +10,10 @@
     body { margin: 0; }
     #lydia-preview { max-width: 1100px; margin: auto; }
     #lydia-preview h1 { margin: 26px 0 18px; }
-    #lydia-preview .photo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-    #lydia-preview .photo-grid img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: contain; background: #f5f5f5; }
-    @media (max-width: 600px) { #lydia-preview .photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; } }
+    #lydia-preview .photo-grid { columns: 3; column-gap: 10px; }
+    #lydia-preview .photo-grid img { display: block; width: 100%; height: auto; margin-bottom: 10px; break-inside: avoid; }
+    @media (max-width: 600px) { #lydia-preview .photo-grid { columns: 2; column-gap: 6px; } #lydia-preview .photo-grid img { margin-bottom: 6px; } }
+    @media (max-width: 360px) { #lydia-preview .photo-grid { columns: 1; } }
   </style>
 </head>
 <body>
