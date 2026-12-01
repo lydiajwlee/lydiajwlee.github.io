@@ -35,6 +35,7 @@
     @media (prefers-reduced-motion: reduce) { #lydia-preview .photo-overlay { transition: none; } }
     #lydia-preview .grad-cover h3 { color: #212327; }
     #lydia-preview .film-player { display: block; width: 100%; aspect-ratio: 16 / 9; background: #171717; margin-bottom: 9px; }
+    #lydia-preview .film-stills .film-thumbnail { aspect-ratio: 16 / 9; }
   </style>
 </head>
 <body>
@@ -98,7 +99,7 @@
     <h2 id="lydia-film-title">Film</h2>
     <div class="creative-grid film-stills">
       <article><div class="placeholder">Film still</div><h3>Points</h3><p>A video installation screened at FLICKS! 2026 as a single-channel film.</p></article>
-      <article><a class="grad-cover" href="./surface-tension.html" aria-labelledby="surface-tension-title"><img src="./surface-tension-installation-1.jpg" alt="" loading="lazy"><h3 id="surface-tension-title">Surface Tension</h3></a><p>An immersive video installation projected across four circular canvases.</p></article>
+      <article><a class="grad-cover" href="./surface-tension.html" aria-labelledby="surface-tension-title"><img class="film-thumbnail" src="./surface-tension-installation-2.jpg" alt="" loading="lazy"><h3 id="surface-tension-title">Surface Tension</h3></a><p>An immersive video installation projected across four circular canvases.</p></article>
       <article><video class="film-player" controls playsinline preload="metadata" aria-label="Through the Lens short film"><source src="./through-the-lens.mp4" type="video/mp4"><a href="./through-the-lens.mp4">Watch Through the Lens</a></video><h3>Through the Lens</h3><p>A four-minute short film screened at FLICKS! 2024.</p></article>
     </div>
   </section>
