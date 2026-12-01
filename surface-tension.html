@@ -15,8 +15,9 @@
     #lydia-preview .film-detail section { margin: 24px 0; }
     #lydia-preview .film-detail section p + p { margin-top: 12px; }
     #lydia-preview .back { color: #595959; text-decoration: underline; }
-    #lydia-preview .installation-grid { columns: 3 175px; column-gap: 8px; margin-top: 12px; }
-    #lydia-preview .installation-grid img { display: block; width: 100%; height: auto; margin-bottom: 8px; break-inside: avoid; }
+    #lydia-preview .installation-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 8px; margin-top: 12px; }
+    #lydia-preview .installation-landscapes { display: grid; gap: 8px; }
+    #lydia-preview .installation-grid img { display: block; width: 100%; height: auto; }
   </style>
 </head>
 <body>
@@ -42,9 +43,11 @@
       <p><em>Surface Tension</em> was one of three winning student works selected for the Rice Experiential Pixels Lab’s FIFA World Cup 2026 campus projection installation. The piece was projected across four soccer-ball canvases at Rice’s front gates as part of the Sustainable Ecologies initiative.</p>
       <p><a href="https://pixels.rice.edu/fifa/">View the Rice EXP Lab installation</a></p>
       <div class="installation-grid">
-        <img src="./surface-tension-installation-1.jpg?v=2" width="1450" height="1087" alt="Surface Tension installation view 1" loading="lazy">
-        <img src="./surface-tension-installation-2.jpg?v=2" width="1450" height="1087" alt="Surface Tension installation view 2" loading="lazy">
-        <img src="./surface-tension-installation-3.jpg?v=2" width="1450" height="1087" alt="Surface Tension installation view 3" loading="lazy">
+        <img src="./surface-tension-installation-3.jpg?v=2" width="1087" height="1450" alt="Surface Tension installation view 3" loading="lazy">
+        <div class="installation-landscapes">
+          <img src="./surface-tension-installation-1.jpg?v=2" width="1450" height="1087" alt="Surface Tension installation view 1" loading="lazy">
+          <img src="./surface-tension-installation-2.jpg?v=2" width="1450" height="1087" alt="Surface Tension installation view 2" loading="lazy">
+        </div>
       </div>
     </section>
     <section aria-labelledby="artist-statement">
